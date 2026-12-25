@@ -24,12 +24,11 @@ pub fn apply(ctx: &egui::Context) {
     v.extreme_bg_color = Color32::from_rgb(0x05, 0x05, 0x05);
     v.override_text_color = Some(TEXT);
     v.hyperlink_color = WHITE;
-    v.selection.bg_color = WHITE;
+    v.selection.bg_fill = WHITE;
     v.selection.stroke = Stroke::new(1.0, BLACK);
     v.window_stroke = Stroke::new(1.0, BORDER);
 
     let border = Stroke::new(1.0, BORDER);
-    let no_stroke = Stroke::new(0.0, Color32::TRANSPARENT);
 
     v.widgets.noninteractive.bg_fill = PANEL;
     v.widgets.noninteractive.weak_bg_fill = CARD;
@@ -61,12 +60,9 @@ pub fn apply(ctx: &egui::Context) {
     v.widgets.open.fg_stroke = Stroke::new(1.0, WHITE);
     v.widgets.open.expansion = 0.0;
 
-    v.widgets.separator.bg_fill = BORDER;
-    v.widgets.separator.bg_stroke = no_stroke;
 
     style.spacing.item_spacing = egui::vec2(8.0, 8.0);
     style.spacing.button_padding = egui::vec2(10.0, 5.0);
-    style.spacing.scroll_bar_width = 10.0;
     style.spacing.window_margin = egui::Margin::same(10);
 
     style
@@ -85,7 +81,7 @@ pub fn apply(ctx: &egui::Context) {
         .text_styles
         .insert(TextStyle::Monospace, FontId::proportional(12.5));
 
-    ctx.set_style(style);
+    ctx.set_style(std::sync::Arc::new(style));
 }
 
 /// Кубическое замедление на выходе — стандарт для UI-анимаций.

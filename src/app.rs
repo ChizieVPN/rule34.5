@@ -706,7 +706,7 @@ impl App {
                     egui::ScrollArea::vertical()
                         .max_height(avail_h)
                         .auto_shrink([false, false])
-                        .show_viewport(ui.ctx(), |ui, viewport| {
+                        .show_viewport(ui, |ui, viewport| {
                             ui.set_height(total_h);
                             if viewport.bottom() >= total_h - pitch * 2.0 {
                                 near_bottom = true;
@@ -810,7 +810,7 @@ impl App {
                                                     _ => (255, 0.0),
                                                 };
                                                 let fit = theme::fit_size(
-                                                    tex.size(),
+                                                    tex.size_vec2(),
                                                     Vec2::new(img_w, img_h),
                                                     1.6,
                                                 );
@@ -1054,7 +1054,7 @@ impl App {
                         match (&tex, post.is_video()) {
                             (Some(tex), true) => {
                                 let fit = theme::fit_size(
-                                    tex.size(),
+                                    tex.size_vec2(),
                                     rect.size() - Vec2::new(16.0, 16.0),
                                     2.0,
                                 );
@@ -1078,7 +1078,7 @@ impl App {
                             }
                             (Some(tex), false) => {
                                 let base = theme::fit_size(
-                                    tex.size(),
+                                    tex.size_vec2(),
                                     rect.size() - Vec2::new(16.0, 16.0),
                                     3.0,
                                 );
